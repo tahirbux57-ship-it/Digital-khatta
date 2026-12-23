@@ -12,6 +12,9 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin) return;
   if (event.request.mode === 'navigate') {
     event.respondWith(fetch(event.request).then(response => {
+      if (!response.ok) {
+        return caches.match('./index.html').then(hit => hit || caches.match(event.request));
+      }
       const copy = response.clone();
       caches.open(CACHE).then(cache => cache.put(event.request, copy));
       return response;

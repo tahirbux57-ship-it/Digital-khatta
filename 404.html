@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Digital Khata</title>
+</head>
+<body>
+  <script>
+    const path = location.pathname;
+    const parts = path.split('/').filter(Boolean);
+    const base = parts.length > 1 ? '/' + parts[0] + '/' : '/';
+    location.replace(base);
+  </script>
+</body>
+</html>
